@@ -92,20 +92,22 @@ The model includes:
 • Feature scaling (based on training data)  
 • Gradient descent with early stopping  
 
-Evaluation metrics:
+Evaluation metrics (from the run saved in the notebook):
 
-Accuracy  ≈ 75%  
-Precision ≈ 0.75  
-Recall    ≈ 1.00  
-F1 Score  ≈ 0.86  
+Accuracy  = 100% (4 of 4)  
+Precision = 1.00  
+Recall    = 1.00  
+F1 Score  = 1.00  
+
+This looks perfect but says very little. The dataset has 20 patients, so the test set is only 4, and in this run all 4 had heart disease. A model that answered "disease" for everyone would score the same. The data is shuffled without a fixed seed, so each run splits the patients differently and the numbers change.
 
 ---
 
 # 📊 Confusion Matrix
 
           Pred 0    Pred 1  
-Actual 0     0         1  
-Actual 1     0         3  
+Actual 0     0         0  
+Actual 1     0         4  
 
 ---
 
@@ -121,20 +123,14 @@ The project includes:
 
 # 🔮 Example Prediction
 
-Example input:
+The model's predictions for the 4 test patients in the saved run:
 
-Age: 50  
-Sex: 1  
-ChestPain: 2  
-RestBP: 130  
-Cholesterol: 250  
-MaxHR: 160  
-ExerciseAngina: 0  
+Prob: 0.89, Pred: 1, Actual: 1  
+Prob: 0.85, Pred: 1, Actual: 1  
+Prob: 0.86, Pred: 1, Actual: 1  
+Prob: 0.90, Pred: 1, Actual: 1  
 
-Predicted Output:
-
-Probability: 0.82  
-Prediction: 1 (Heart Disease Likely)
+A probability of 0.5 or more means "heart disease likely".
 
 ---
 
@@ -142,8 +138,8 @@ Prediction: 1 (Heart Disease Likely)
 
 heart-disease-logistic-regression  
 │  
-├── main.py  
-├── heart.csv  
+├── heart_disease_prediction.ipynb  
+├── data.csv  
 ├── README.md  
 
 ---
